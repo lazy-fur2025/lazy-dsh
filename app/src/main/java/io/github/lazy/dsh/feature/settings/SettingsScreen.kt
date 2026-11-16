@@ -104,6 +104,7 @@ enum class SettingsSection(val label: Int, val icon: Int) {
     General(R.string.set_general, R.drawable.dsw_settings_outline),
     Model(R.string.set_model, R.drawable.dsw_data_outline), Agent(R.string.set_agent, R.drawable.dsw_apps_add_outline),
     Extensions(R.string.set_extensions, R.drawable.dsw_cordis_plugin_outline),
+    Memory(R.string.memory_title, R.drawable.dsw_memory_outline),
     Modes(R.string.set_modes, R.drawable.dsw_agent_preset_outline),
     Usage(R.string.set_usage, R.drawable.dsw_gauge_outline), Phone(R.string.set_phone, R.drawable.dsw_shield_outline),
     About(R.string.set_about, R.drawable.dsw_info_outline);
@@ -139,8 +140,9 @@ fun SettingsIndexScreen(onBack: () -> Unit, open: (Route) -> Unit, vm: SettingsV
 /** One settings section page; its sub-pages are opened with [open]. [onTop]: the current page (sheets show on one page only). */
 @Composable
 fun SettingsSectionScreen(section: SettingsSection, onBack: () -> Unit, open: (Route) -> Unit, onTop: Boolean = true, vm: SettingsViewModel = hiltViewModel()) =
-    SettingsPage(stringResource(section.label), onBack) {
+    if (section == SettingsSection.Memory) MemoryScreen(onBack) else SettingsPage(stringResource(section.label), onBack) {
         when (section) {
+            SettingsSection.Memory -> Unit
             SettingsSection.General -> GeneralSection(vm)
             SettingsSection.Model -> ModelSection(vm) { open(ProviderRoute(it.takeUnless { id -> id == NEW_PROVIDER })) }
             SettingsSection.Agent -> AgentSection(vm) { open(AppNotesRoute) }
@@ -411,12 +413,36 @@ private fun AgentSection(vm: SettingsViewModel, onAppNotes: () -> Unit) {
     SettingsCard {
         ToolGroup.entries.forEachIndexed { i, g ->
             val (title, desc) = groupLabel(g)
-            SettingsRow(stringResource(title), stringResource(desc), divider = i > 0, trailing = { DSwitch(g in s.enabledGroups, { vm.setGroup(g, it) }) })
+            val enabled = g in s.enabledGroups
+            SettingsRow(
+                stringResource(title),
+                stringResource(desc),
+                divider = i > 0,
+                leading = {
+                    Box(
+                        Modifier.size(28.dp).clip(Radius.sm).background(if (enabled) c.businessTertiary else c.selector),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        DIcon(groupIcon(g), size = 14.dp, tint = if (enabled) c.business else c.labelTertiary)
+                    }
+                },
+                trailing = { DSwitch(enabled, { vm.setGroup(g, it) }) },
+            )
         }
     }
     SettingsCard(Modifier.padding(top = 8.dp)) {
-        SettingsRow(stringResource(R.string.app_notes), stringResource(R.string.app_notes_desc), divider = false, onClick = onAppNotes,
-            trailing = { DIcon(R.drawable.dsw_chevron_right_outline, size = 14.dp, tint = c.labelTertiary) })
+        SettingsRow(
+            stringResource(R.string.app_notes),
+            stringResource(R.string.app_notes_desc),
+            divider = false,
+            onClick = onAppNotes,
+            leading = {
+                Box(Modifier.size(28.dp).clip(Radius.sm).background(c.selector), contentAlignment = Alignment.Center) {
+                    DIcon(R.drawable.dsw_light_outline, size = 14.dp, tint = c.labelSecondary)
+                }
+            },
+            trailing = { DIcon(R.drawable.dsw_chevron_right_outline, size = 14.dp, tint = c.labelTertiary) },
+        )
     }
     SettingsGroupTitle(stringResource(R.string.set_agent_loop))
     SettingsCard {
@@ -451,6 +477,23 @@ internal fun groupLabel(g: ToolGroup) = when (g) {
     ToolGroup.Rules -> R.string.grp_rules to R.string.grp_rules_desc
     ToolGroup.Timetable -> R.string.grp_timetable to R.string.grp_timetable_desc
     ToolGroup.Interactive -> R.string.grp_interactive to R.string.grp_interactive_desc
+    ToolGroup.Memory -> R.string.memory_title to R.string.memory_mode_desc
+}
+
+internal fun groupIcon(g: ToolGroup): Int = when (g) {
+    ToolGroup.Files -> R.drawable.dsw_folder_open_outline
+    ToolGroup.Apps -> R.drawable.dsw_apps_add_outline
+    ToolGroup.Screen -> R.drawable.dsw_fullscreen_outline
+    ToolGroup.System -> R.drawable.dsw_sliders_two_outline
+    ToolGroup.Notifications -> R.drawable.dsw_bell_off_outline
+    ToolGroup.Comms -> R.drawable.dsw_users_outline
+    ToolGroup.Media -> R.drawable.dsw_play_outline
+    ToolGroup.Clipboard -> R.drawable.dsw_copy_outline
+    ToolGroup.Browser -> R.drawable.dsw_globe_outline
+    ToolGroup.Rules -> R.drawable.dsw_alarm_clock_outline
+    ToolGroup.Timetable -> R.drawable.dsw_clock_outline
+    ToolGroup.Interactive -> R.drawable.dsw_code_outline
+    ToolGroup.Memory -> R.drawable.dsw_memory_outline
 }
 
 @Composable

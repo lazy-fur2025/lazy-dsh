@@ -8,7 +8,7 @@ enum class Risk { read, write, sensitive, dangerous }
 enum class ToolGroup(val id: String) {
     Files("files"), Apps("apps"), Screen("screen"), System("system"), Notifications("notifications"),
     Comms("comms"), Media("media"), Clipboard("clipboard"), Browser("browser"), Rules("rules"),
-    Timetable("timetable"), Interactive("interactive");
+    Timetable("timetable"), Interactive("interactive"), Memory("memory");
 
     companion object { fun of(id: String) = entries.firstOrNull { it.id == id } }
 }

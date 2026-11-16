@@ -14,6 +14,7 @@ import io.github.lazy.dsh.core.capability.tools.ImageTools
 import io.github.lazy.dsh.core.capability.tools.InteractiveTools
 import io.github.lazy.dsh.core.capability.tools.KnowledgeTools
 import io.github.lazy.dsh.core.capability.tools.MediaTools
+import io.github.lazy.dsh.core.capability.tools.MemoryTools
 import io.github.lazy.dsh.core.capability.tools.NotificationTools
 import io.github.lazy.dsh.core.capability.tools.RuleTools
 import io.github.lazy.dsh.core.capability.tools.ScreenTools
@@ -78,7 +79,7 @@ class CapabilityHub @Inject constructor(
     private val sessions: Lazy<SessionStore>,
     files: FileTools, apps: AppTools, screen: ScreenTools, system: SystemTools, notifications: NotificationTools,
     comms: CommsTools, media: MediaTools, clipboard: ClipboardTools, browser: BrowserTools, ruleTools: RuleTools,
-    knowledge: KnowledgeTools, image: ImageTools, timetable: TimetableTools, interactive: InteractiveTools,
+    knowledge: KnowledgeTools, memory: MemoryTools, image: ImageTools, timetable: TimetableTools, interactive: InteractiveTools,
     private val shellGate: ShellGate,
     private val guard: ActionGuard,
     private val agentScreen: AgentScreen,
@@ -86,7 +87,7 @@ class CapabilityHub @Inject constructor(
     private val experience: AppExperience,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-    val allTools: Map<String, Tool> = listOf(files, apps, screen, system, notifications, comms, media, clipboard, browser, ruleTools, knowledge, image, timetable, interactive)
+    val allTools: Map<String, Tool> = listOf(files, apps, screen, system, notifications, comms, media, clipboard, browser, ruleTools, knowledge, memory, image, timetable, interactive)
         .flatMap { it.tools }.associateBy { it.name }
     @Volatile private var bridge: JsonRpcPeer? = null
     private val liveSeq = java.util.concurrent.atomic.AtomicLong()

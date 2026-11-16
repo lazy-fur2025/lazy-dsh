@@ -118,6 +118,7 @@ class ComposerState {
     var text by mutableStateOf("")
     val images = mutableStateListOf<ImageAttachment>()
     val files = mutableStateListOf<FileAttachment>()
+    val drawing = DrawingDocument()
     /** Picked attachments still decoding / copying; Send waits for them. */
     var pending by mutableStateOf(0)
     val isEmpty get() = text.isBlank() && images.isEmpty() && files.isEmpty()
@@ -241,6 +242,7 @@ fun Composer(
         tween(if (io.github.lazy.dsh.core.designsystem.LocalReducedMotion.current) 0 else 180), label = "composerFocus",
     )
     val scope = rememberCoroutineScope()
+    var drawingOpen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     var plusOpen by remember { mutableStateOf(false) }
     /** The "/" menu: non-focusable so the keyboard stays up while it is open. */
     var slashOpen by remember { mutableStateOf(false) }
@@ -263,6 +265,10 @@ fun Composer(
     }
     val pickFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) scope.launch { addFile(context, state, uri) }
+    }
+
+    if (drawingOpen) DrawingDialog(state.drawing, { drawingOpen = false }) { bitmap ->
+        scope.launch { try { addBitmap(state, bitmap) } finally { bitmap.recycle() } }
     }
 
     Column(
@@ -352,7 +358,12 @@ fun Composer(
                 DMenu(plusOpen || slashOpen, { plusOpen = false; slashOpen = false; if (state.text == "/") state.text = "" }, focusable = !slashOpen) {
                     val close = { plusOpen = false; slashOpen = false; if (state.text == "/") state.text = "" }
                     MenuSectionTitle(stringResource(R.string.menu_add))
-                    MenuItem(stringResource(R.string.menu_image), { close(); pickImages.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }, R.drawable.dsw_fullscreen_outline)
+                    MenuItem(stringResource(R.string.menu_image), { close(); pickImages.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }, R.drawable.dsw_image_outline)
+                    MenuItem(stringResource(R.string.drawing_title), {
+                        close(); keyboard?.hide()
+                        if (state.images.size + state.pending >= MAX_IMAGES) android.widget.Toast.makeText(context, context.getString(R.string.images_limit, MAX_IMAGES), android.widget.Toast.LENGTH_SHORT).show()
+                        else drawingOpen = true
+                    }, R.drawable.dsw_draw_outline)
                     MenuItem(stringResource(R.string.menu_file), { close(); pickFile.launch(arrayOf("*/*")) }, R.drawable.dsw_paperclip_outline)
                     MenuDivider()
                     MenuSectionTitle(stringResource(R.string.menu_commands))

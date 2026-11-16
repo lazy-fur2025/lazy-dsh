@@ -27,6 +27,7 @@ import { basename, dirname, join, posix } from 'node:path'
 import { format } from 'node:util'
 import { checkCommand, isReadOnlyCommand, refusalText } from './hardline.js'
 import { setupExperience } from './experience.js'
+import { setupNativeMemory } from './native-memory.js'
 import { setupContinuation } from './continuation.js'
 
 export { checkCommand, isReadOnlyCommand, refusalText } from './hardline.js'
@@ -375,6 +376,7 @@ export function apply(ctx, config = {}) {
     ['android/models/reasoning', params => reasoningLevels(ctx.get('llm'), params?.models)],
   ])
   ctx.on('sdk-extensions/resolve', method => methods.get(method))
+  setupNativeMemory(ctx, agent => rootSessionId(ctx, agent))
 
   // ── 1. Hardline floor ──────────────────────────────────────────────────────
   const hardlineVerdict = exec => {

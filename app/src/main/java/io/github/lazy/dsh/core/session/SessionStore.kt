@@ -85,6 +85,7 @@ class SessionStore @Inject constructor(
     private val usage: UsageDao,
     private val settings: SettingsRepository,
     private val capabilities: CapabilityHub,
+    private val memory: io.github.lazy.dsh.core.memory.ConversationMemory,
     private val wakeLock: TurnWakeLock,
     /** `android.ext.*` notifications (plugin progress / changes / notices) go to 设置 → 扩展. */
     private val extensions: dagger.Lazy<io.github.lazy.dsh.core.extensions.ExtensionsRepository>,
@@ -256,7 +257,9 @@ class SessionStore @Inject constructor(
         // The user spoke: the capability guards start again, as for a prompt (steering stays the same task).
         capabilities.onUserPrompt(sessionId, text)
         try {
-            val result = engine.sdk().request("session/prompt", buildJsonObject {
+            val sdk = engine.sdk()
+            sendMemory(sdk, sessionId, text)
+            val result = sdk.request("session/prompt", buildJsonObject {
                 put("sessionId", sessionId)
                 putJsonArray("contentBlocks") {
                     addJsonObject { put("type", "text"); put("text", text) }
@@ -318,6 +321,7 @@ class SessionStore @Inject constructor(
             // also after a resume (a new engine generation knows neither).
             sendPreset(sdk, sessionId, flowOf(sessionId).value.preset)
             sendMode(sdk, sessionId, flowOf(sessionId).value.modeId)
+            sendMemory(sdk, sessionId, text)
             sdk.request("session/prompt", buildJsonObject {
                 put("sessionId", sessionId)
                 putJsonArray("contentBlocks") {
@@ -529,6 +533,15 @@ class SessionStore @Inject constructor(
         if (sessionId.isEmpty()) return true
         val modeId = flowOf(sessionId).value.modeId ?: return true
         return settings.current().mode(modeId).allowsGroup(group)
+    }
+
+    private suspend fun sendMemory(sdk: JsonRpcPeer, sessionId: String, text: String) {
+        val st = settings.current()
+        val allowed = io.github.lazy.dsh.core.model.ToolGroup.Memory in st.enabledGroups && modeAllowsGroup(sessionId, io.github.lazy.dsh.core.model.ToolGroup.Memory)
+        val payload = memory.payload(allowed, text)
+        runCatching {
+            sdk.request("android/session/memory", JsonObject(payload + ("sessionId" to JsonPrimitive(sessionId))))
+        }.onFailure { android.util.Log.w(TAG, "android/session/memory failed", it) }
     }
 
     private suspend fun sendMode(sdk: JsonRpcPeer, sessionId: String, modeId: String?) {

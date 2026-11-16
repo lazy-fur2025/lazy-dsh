@@ -6,6 +6,7 @@ import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
 import android.webkit.WebResourceRequest
+import android.webkit.WebChromeClient
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -110,6 +111,7 @@ private fun InteractivePage(id: String, reloadRequest: Int, onClose: () -> Unit)
 
     DisposableEffect(web) {
         onDispose {
+            releaseLabInteraction(web)
             web.stopLoading()
             web.destroy()
         }
@@ -119,11 +121,12 @@ private fun InteractivePage(id: String, reloadRequest: Int, onClose: () -> Unit)
         // layout, and a WebView loaded at 0×0 keeps those values broken for the whole page.
         if (viewportReady) artifact?.let { html ->
             web.post {
+                configureLabInteraction(web, html.interaction)
                 val prepared = withViewportUnits(html.html, web, context)
                 web.loadDataWithBaseURL(BASE_URL, prepared, "text/html", "utf-8", null)
-                // Some WebViews still cache a zero-height viewport from the first frame; a second
-                // load after layout resolves vh/% against the real window.
-                web.postDelayed({
+                // Retain the existing viewport recovery for ordinary pages. Opt-in stateful lab
+                // pages load once so a user's first strokes cannot be wiped by a delayed reload.
+                if (html.interaction == null) web.postDelayed({
                     if (!web.isAttachedToWindow || web.height <= 0) return@postDelayed
                     web.loadDataWithBaseURL(BASE_URL, prepared, "text/html", "utf-8", null)
                 }, 180)
@@ -173,7 +176,7 @@ private fun InteractivePage(id: String, reloadRequest: Int, onClose: () -> Unit)
  * which the tool description warns the model about.
  */
 @SuppressLint("SetJavaScriptEnabled")
-internal fun sandboxedWebView(context: android.content.Context): WebView = WebView(context).apply {
+internal fun sandboxedWebView(context: android.content.Context): WebView = LabWebView(context).apply {
     setBackgroundColor(Color.TRANSPARENT)
     settings.javaScriptEnabled = true
     settings.domStorageEnabled = true
@@ -194,6 +197,10 @@ internal fun sandboxedWebView(context: android.content.Context): WebView = WebVi
     settings.allowFileAccessFromFileURLs = false
     @Suppress("DEPRECATION")
     settings.allowUniversalAccessFromFileURLs = false
+    // Without a WebChromeClient Android silently cancels JavaScript confirm(), so the
+    // memory delete and canvas clear buttons never reach their handlers on a real device.
+    // The default client handles JS dialogs; new windows and permissions remain denied.
+    webChromeClient = WebChromeClient()
     webViewClient = object : WebViewClient() {
         override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean =
             !isInternal(request?.url?.toString())

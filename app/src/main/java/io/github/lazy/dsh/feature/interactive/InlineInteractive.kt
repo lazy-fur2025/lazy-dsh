@@ -53,11 +53,12 @@ private fun InlineScene(id: String, modifier: Modifier) {
     AndroidView(
         factory = { sandboxedWebView(it) },
         modifier = bounds,
-        onRelease = { web -> web.tag = null; web.stopLoading(); web.destroy() },
+        onRelease = { web -> web.tag = null; releaseLabInteraction(web); web.stopLoading(); web.destroy() },
         update = { web ->
             val key = page.id to page.updatedAt
             if (web.tag != key) {
                 web.tag = key
+                configureLabInteraction(web, page.interaction)
                 web.post {
                     if (web.tag == key && web.width > 0 && web.height > 0) {
                         web.loadDataWithBaseURL(BASE_URL, withViewportUnits(page.html, web, context), "text/html", "utf-8", null)

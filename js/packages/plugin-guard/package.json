@@ -13,7 +13,14 @@
     "./continuation": "./continuation.js",
     "./package.json": "./package.json"
   },
-  "files": ["index.js", "hardline.js", "experience.js", "continuation.js", "package.json"],
+  "files": [
+    "index.js",
+    "hardline.js",
+    "experience.js",
+    "continuation.js",
+    "package.json",
+    "native-memory.js"
+  ],
   "engines": {
     "dsh": "0.2.1-rc.5"
   }

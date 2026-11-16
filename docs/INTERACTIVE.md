@@ -14,6 +14,7 @@ One device tool, `interactive_view` (`ToolGroup.Interactive`, risk read):
 | `title` | short window title |
 | `id` | reuse an artifact id to update an existing scene |
 | `open` | optional immediate full-screen window (default `false`); the scene is always shown inline |
+| `interaction` | optional opt-in lab channel: `lab-memory`, `lab-observer`, `lab-drawing`; omitted for ordinary sandbox pages |
 
 The call writes `files/interactive/<id>.html` + `<id>.json` and returns
 `{"id","title","bytes","opened"}`. Only an explicit `open=true` launches the activity through
@@ -30,7 +31,7 @@ normal `DshTheme`, a glass top bar with Reload/Close, and a full-height WebView.
 Sandbox:
 
 - JavaScript and DOM storage on; media gestures required.
-- `blockNetworkLoads` / `blockNetworkImage` on, file and content access off, no JavaScript bridge.
+- `blockNetworkLoads` / `blockNetworkImage` on, file and content access off. Ordinary pages have no JavaScript bridge; opt-in lab pages get only the restricted interface below.
 - Navigation away from the page (http/https/file/intent…) is refused; `about:`, `data:`, `blob:`,
   `javascript:` and same-document links are allowed.
 - `shouldOverrideUrlLoading` uses the modern `WebResourceRequest` overload.
@@ -67,3 +68,41 @@ and destroyed when released. It shares the full-screen viewer’s network/file s
 - `CapabilityListTest` includes the tool and its descriptor budget.
 - Device: a Snapdragon die diagram opened, its bottom sheet reacted to block taps, and a fresh
   Chinese card rendered 测试卡片 / 你好世界 / 等待操作 / 点我 correctly.
+
+## Optional lab interactions
+
+The source-backed memory manager, execution observatory and finger-drawing plugins can request an
+explicit lab channel. InteractiveArtifacts persists the channel in the sidecar and clears it on an
+ordinary update. Inline and full-screen viewers attach DSHLab only for a supported channel:
+
+| Channel | Allowed operations | Destination |
+|---|---|---|
+| lab-memory | memory.list, memory.change | installed plugin SDK extensions android/lab/memory/list and android/lab/memory/change |
+| lab-observer | trace.snapshot | installed plugin SDK extension android/lab/trace/snapshot |
+| lab-drawing | drawing.save | DrawingFiles, generated PNG filename under files/drawings |
+
+DSHLab.postMessage accepts a bounded JSON envelope {id, op, args}; replies arrive as the
+dsh-lab-response DOM event {id, result} or {id, error}. There is no generic tool/RPC, network,
+file-path or shell access. Writes require native confirmation; a pending dialog/request has an
+18-second deadline (the client waits 20 seconds), and the bridge scope closes with the WebView.
+Direct user UI edits are distinct from model tool calls; they are not routed through model tool
+approvals. Node memory mutations still enforce store revision checks. A plugin must be installed
+and enabled for its SDK extensions to resolve.
+
+DrawingFiles validates the PNG signature, decoded dimensions and size, re-encodes it, and saves
+with a random UUID. Quotas: 50 PNGs, 25 MiB total, 2 MiB per file, each dimension <= 2048 and
+<= 4 million pixels. It never accepts a destination path or deletes older artwork. Saved files can
+be listed by the drawing_list plugin tool and explicitly read via read_image. Pages do not post
+images or scores into the conversation automatically.
+
+Opt-in lab pages skip the full-screen delayed recovery reload to protect initial interaction state;
+ordinary pages retain it. Page state is local to each WebView: a reload, activity recreation or
+switching between inline and full-screen discards unsaved strokes. Save before leaving a drawing.
+
+Tests: LabDrawingTest covers channel persistence/removal, operation allowlists, invalid PNGs,
+generated private paths and quota enforcement. Runtime JavaScript tests live with the lab suite.
+
+JavaScript confirmation dialogs are enabled through a default WebChromeClient. Without one,
+Android silently cancels confirm(), so canvas clearing and memory deletion never proceed. The
+default client does not grant file, network, media, geolocation or new-window permissions.
+LabDrawingTest checks the client is installed while network and file isolation remain enabled.

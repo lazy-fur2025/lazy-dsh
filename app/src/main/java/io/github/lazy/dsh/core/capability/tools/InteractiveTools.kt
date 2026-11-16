@@ -44,6 +44,7 @@ class InteractiveTools @Inject constructor(@ApplicationContext private val conte
                 )
                 string("title", "Short window title, e.g. 'Snapdragon X Elite'.")
                 string("id", "Reuse an existing artifact id to update it; omit to create a new window.")
+                string("interaction", "Optional lab channel: lab-memory, lab-observer or lab-drawing. Only set for trusted installed lab plugin pages. Enables restricted actions with native confirmation for writes.")
                 bool("open", "Optional full-screen window, default false. The scene always appears inline in the conversation.")
             },
         ) {
@@ -57,7 +58,7 @@ class InteractiveTools @Inject constructor(@ApplicationContext private val conte
                     "id must be 1-64 letters, digits, _ or -",
                 )
                 val artifact = try {
-                    InteractiveArtifacts.save(context, html, args.str("title"), id)
+                    InteractiveArtifacts.save(context, html, args.str("title"), id, args.str("interaction"))
                 } catch (e: IllegalArgumentException) {
                     throw InvalidArgsException(e.message ?: "invalid interactive artifact")
                 }

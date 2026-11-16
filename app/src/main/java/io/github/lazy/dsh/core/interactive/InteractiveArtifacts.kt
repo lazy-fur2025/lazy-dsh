@@ -19,11 +19,12 @@ data class InteractiveArtifact(
     val title: String,
     val html: String,
     val updatedAt: Long,
+    val interaction: String? = null,
 )
 
 /** The small sidecar next to `<id>.html`; the HTML itself is the artifact, this is only its label. */
 @Serializable
-private data class Meta(val title: String = "", val updatedAt: Long = 0)
+private data class Meta(val title: String = "", val updatedAt: Long = 0, val interaction: String? = null)
 
 object InteractiveArtifacts {
     /** ~256 KB of HTML is a generous scene; more is usually a mistake or a runaway model. */
@@ -43,7 +44,8 @@ object InteractiveArtifacts {
      * Write (or update) one scene. A blank [requestedId] creates a new one; an existing id keeps the
      * card in the conversation working while the model iterates.
      */
-    fun save(context: Context, html: String, title: String?, requestedId: String? = null): InteractiveArtifact {
+    fun save(context: Context, html: String, title: String?, requestedId: String? = null, interaction: String? = null): InteractiveArtifact {
+        require(interaction == null || interaction in setOf("lab-memory", "lab-observer", "lab-drawing")) { "invalid interaction channel" }
         require(html.isNotBlank()) { "html is required" }
         require(html.length <= MAX_HTML_CHARS) { "html is too large (limit $MAX_HTML_CHARS characters)" }
         val id = requestedId?.trim()?.takeIf { it.isNotEmpty() } ?: UUID.randomUUID().toString()
@@ -57,8 +59,8 @@ object InteractiveArtifacts {
             ?: previous?.title?.takeIf { it.isNotBlank() }
             ?: context.getString(R.string.interactive_default_title)
         writeAtomically(file, html)
-        writeAtomically(metaFile, json.encodeToString(Meta.serializer(), Meta(cleanTitle, now)))
-        return InteractiveArtifact(id, cleanTitle, html, now)
+        writeAtomically(metaFile, json.encodeToString(Meta.serializer(), Meta(cleanTitle, now, interaction)))
+        return InteractiveArtifact(id, cleanTitle, html, now, interaction)
     }
 
     /** The scene [id], or null when no such HTML exists (the card then asks the model to draw it again). */
@@ -73,6 +75,7 @@ object InteractiveArtifacts {
             title = meta?.title?.takeIf { it.isNotBlank() } ?: context.getString(R.string.interactive_default_title),
             html = html,
             updatedAt = meta?.updatedAt ?: file.lastModified(),
+            interaction = meta?.interaction,
         )
     }
 
