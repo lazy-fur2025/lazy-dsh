@@ -1,0 +1,52 @@
+{
+  "git_directory": {
+    "exit": 0,
+    "output": [
+      "work/tailrtc-managed-media-r2b/.git"
+    ]
+  },
+  "branch": {
+    "exit": 0,
+    "output": [
+      "experiment/phase-1b-r2b"
+    ]
+  },
+  "head": {
+    "exit": 128,
+    "output": [
+      "fatal: Needed a single revision"
+    ]
+  },
+  "status": {
+    "exit": 0,
+    "output": [
+      "# branch.oid (initial)",
+      "# branch.head experiment/phase-1b-r2b"
+    ]
+  },
+  "unstaged_diff": {
+    "exit": 0,
+    "output": []
+  },
+  "staged_diff": {
+    "exit": 0,
+    "output": []
+  },
+  "tracked": {
+    "exit": 0,
+    "output": []
+  },
+  "untracked": {
+    "exit": 0,
+    "output": []
+  },
+  "refs": {
+    "exit": 0,
+    "output": []
+  },
+  "remotes": {
+    "exit": 0,
+    "output": []
+  },
+  "worktree_files": []
+}

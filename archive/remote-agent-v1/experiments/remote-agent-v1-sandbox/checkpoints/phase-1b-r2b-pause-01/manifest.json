@@ -1,0 +1,118 @@
+{
+  "createdAtUtc": "2026-12-23T09:15:15.813779+00:00",
+  "entries": [
+    {
+      "source": "work/tailrtc-r2b-downloads/tailremote.zip",
+      "copy": "source/tailremote.zip",
+      "length": 2067486,
+      "sha256": "11b67c95ca7b34417094788b9dca2e78b7f21f5971c66456e4b20d61c04ec9e3"
+    },
+    {
+      "source": "work/tailrtc-r2b-downloads/commit.json",
+      "copy": "source/commit.json",
+      "length": 1353,
+      "sha256": "7d244c1961648cbb0db4b5901c8244e29ece3afb52331309dba8dda84de910cb"
+    },
+    {
+      "source": "work/tailrtc-r2b-downloads/tree.json",
+      "copy": "source/tree.json",
+      "length": 196027,
+      "sha256": "f18eddde3d34c51b76258e414dbdc6537eb5eb363ab7c58d005cb006fd5128c1"
+    },
+    {
+      "source": "work/tailrtc-r2b-downloads/upstream.patch",
+      "copy": "source/upstream.patch",
+      "length": 50357,
+      "sha256": "2f67bc2214b4edc58164eae254297bf75cd11bcc2f75b614a38ec995b4190899"
+    },
+    {
+      "source": "work/tailrtc-r2b-downloads/llvm-mingw-win-x64.zip",
+      "copy": "dependencies/llvm-mingw-win-x64.zip",
+      "length": 190677197,
+      "sha256": "1bcf74d06b724aeecaa6412ca85f5b26fb1da770e7cdcefa9263c9c5c3ad34b6"
+    },
+    {
+      "source": "work/tailrtc-r2b-downloads/llvm-mingw.json",
+      "copy": "dependencies/llvm-mingw.json",
+      "length": 22481,
+      "sha256": "7314d2231a42f821b3ed75946f3f00eac88855409f4e760f46f77fdf2c12d0ac"
+    },
+    {
+      "source": "work/tailrtc-r2b-downloads/mbedtls-3.6.4.tar.bz2",
+      "copy": "dependencies/mbedtls-3.6.4.tar.bz2",
+      "length": 5099459,
+      "sha256": "ec35b18a6c593cf98c3e30db8b98ff93e8940a8c4e690e66b41dfc011d678110"
+    },
+    {
+      "source": "work/tailrtc-r2b-downloads/mbedtls.json",
+      "copy": "dependencies/mbedtls.json",
+      "length": 19917,
+      "sha256": "3297b2a5369d508f7e66ba76c2b291bacdbf18d86493371ecf74f3370e1726f2"
+    },
+    {
+      "source": "work/tailrtc-r2b-downloads/cmake.json",
+      "copy": "dependencies/cmake.json",
+      "length": 37179,
+      "sha256": "13fc5389ebb41ead656a69fb83dd765cf27347a84392c1f1ad0314c1e43f1dee"
+    },
+    {
+      "source": "work/tailrtc-r2b-downloads/cmake-win-x64.zip",
+      "copy": "dependencies/cmake-win-x64.zip.partial",
+      "length": 523840,
+      "sha256": "05a70af75f057b772caeb1c6976e16393febb239007a79d9c265804ec917cbde"
+    },
+    {
+      "source": "work/tailrtc-managed-media-r2b/.git/HEAD",
+      "copy": "state/unborn-head.txt",
+      "length": 40,
+      "sha256": "ecde4de74d0c605ecab17a4cc95d60fb7197c252cc3f14fc6772d7a289b8edba"
+    },
+    {
+      "source": "experiments/remote-agent-v1-sandbox/RC_CONCURRENCY_TEST_REPORT.md",
+      "copy": "historical-r1/RC_CONCURRENCY_TEST_REPORT.md",
+      "length": 2998,
+      "sha256": "321b7f396446e3cff558df27212f47a13e5db316e6c5501bc0cbd636063f0d65"
+    },
+    {
+      "source": "experiments/remote-agent-v1-sandbox/evidence/r1/p4-os03.json",
+      "copy": "historical-r1/p4-os03.json",
+      "length": 78403,
+      "sha256": "0e0b235b10e5afd812c909aa080b79f87f45ef8b3c2694f1fcc638a1ad6c8c6a"
+    },
+    {
+      "source": "experiments/remote-agent-v1-sandbox/PHASE_1B_R1_INDEPENDENT_AUDIT.md",
+      "copy": "historical-r1/PHASE_1B_R1_INDEPENDENT_AUDIT.md",
+      "length": 9849,
+      "sha256": "2c44ac07d77b8508638af3df48dde1ec2747952d120b9201a280fe34eba5d395"
+    },
+    {
+      "source": "experiments/remote-agent-v1-sandbox/evidence/windows-results.json",
+      "copy": "historical-r1/windows-results.json",
+      "length": 10219,
+      "sha256": "489e79b8521e4f34e6d9004d46a7f19708563f8c51d054d998ee771c53c8c15a"
+    },
+    {
+      "source": "experiments/remote-agent-v1-sandbox/windows/MediaFence.cs",
+      "copy": "historical-r1/MediaFence.cs",
+      "length": 6881,
+      "sha256": "6e5cd41f6c8a48109a345891bb1e38fbf03ac189ecb2c8b21537f5936968fcff"
+    },
+    {
+      "source": "experiments/remote-agent-v1-sandbox/run-rc-r1.ps1",
+      "copy": "historical-r1/run-rc-r1.ps1",
+      "length": 470,
+      "sha256": "2819c752732fd6e0c8b1e614fea9e61c72064e6549ede1af234ff6d7ccad34ad"
+    },
+    {
+      "copy": "git-status.json",
+      "length": 823,
+      "sha256": "5e6376be0839a4e63172bbf793722a5a1eaa32cce6c672dba047ec204dbf74e7"
+    },
+    {
+      "copy": "preflight-evidence.json",
+      "length": 4543,
+      "sha256": "1b04b79312b7dc153cd7b380dfcbd5b2e65e70cd518176f9898ccac73bc57d79"
+    }
+  ],
+  "totalBytes": 198809522
+}

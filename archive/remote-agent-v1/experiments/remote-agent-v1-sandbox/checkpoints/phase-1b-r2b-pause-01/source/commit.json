@@ -1,0 +1,35 @@
+{
+  "sha": "f35f2523b973c085f096e1505306072e11428e99",
+  "node_id": "C_kwDOWEDUz9oAKGYzNWYyNTIzYjk3M2MwODVmMDk2ZTE1MDUzMDYwNzJlMTE0MjhlOTk",
+  "url": "https://api.github.com/repos/LewisOrton/tailremote/git/commits/f35f2523b973c085f096e1505306072e11428e99",
+  "html_url": "https://github.com/LewisOrton/tailremote/commit/f35f2523b973c085f096e1505306072e11428e99",
+  "author": {
+    "name": "Lewis Orton",
+    "email": "9100561+LewisOrton@users.noreply.github.com",
+    "date": "2026-12-21T16:55:01Z"
+  },
+  "committer": {
+    "name": "Lewis Orton",
+    "email": "9100561+LewisOrton@users.noreply.github.com",
+    "date": "2026-12-21T16:55:01Z"
+  },
+  "tree": {
+    "sha": "301cb492e1d4ba4b9ed788d1e0c27b17aeeb1423",
+    "url": "https://api.github.com/repos/LewisOrton/tailremote/git/trees/301cb492e1d4ba4b9ed788d1e0c27b17aeeb1423"
+  },
+  "message": "Update README installer sizes for v2.4.0",
+  "parents": [
+    {
+      "sha": "d5f4994ec2385c383a366c15addfbf5f09b10524",
+      "url": "https://api.github.com/repos/LewisOrton/tailremote/git/commits/d5f4994ec2385c383a366c15addfbf5f09b10524",
+      "html_url": "https://github.com/LewisOrton/tailremote/commit/d5f4994ec2385c383a366c15addfbf5f09b10524"
+    }
+  ],
+  "verification": {
+    "verified": false,
+    "reason": "unsigned",
+    "signature": null,
+    "payload": null,
+    "verified_at": null
+  }
+}

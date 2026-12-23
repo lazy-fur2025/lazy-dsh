@@ -1,0 +1,16 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="dev.dsh.remote.sandbox.outsider">
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="35" />
+    <queries>
+        <package android:name="dev.dsh.remote.sandbox.broker" />
+    </queries>
+    <application android:label="Remote Sandbox Unlisted Probe" android:allowBackup="false"
+        android:debuggable="false">
+        <activity android:name="dev.dsh.remote.sandbox.probe.EngineProbeActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

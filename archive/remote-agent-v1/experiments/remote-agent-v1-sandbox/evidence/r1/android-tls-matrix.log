@@ -1,0 +1,45 @@
+--------- beginning of main
+12-23 08:42:47.622  2795  2839 I RemoteTlsR1: KEY original_nonexportable=true tls_profile_nonexportable=true
+12-23 08:42:47.626  2795  2839 I RemoteTlsR1: SIGN original SHA256withECDSA verified=true
+12-23 08:42:47.628  2795  2839 I RemoteTlsR1: SIGN original NONEwithECDSA failed=InvalidKeyException: Keystore operation failed <- KeyStoreException: Incompatible digest (internal Keystore code: -13 message: system/security/keystore2/src/security_level.rs:362: Failed to begin operation.  Caused by:     0: system/security/keystore2/src/security_level.rs:869     1: system/security/keystore2/src/utils.rs:421: Calling km_op.     2: Error::Km(r#INCOMPATIBLE_DIGEST))
+12-23 08:42:47.628  2795  2839 I RemoteTlsR1: SIGN memory SHA256withECDSA verified=true
+12-23 08:42:47.629  2795  2839 I RemoteTlsR1: SIGN memory NONEwithECDSA verified=true
+12-23 08:42:47.631  2795  2839 I RemoteTlsR1: SIGN tls-profile SHA256withECDSA verified=true
+12-23 08:42:47.634  2795  2839 I RemoteTlsR1: SIGN tls-profile NONEwithECDSA verified=true
+12-23 08:42:47.634  2795  2839 I RemoteTlsR1: SPKI keystore [public key omitted]
+12-23 08:42:47.634  2795  2839 I RemoteTlsR1: SPKI memory [public key omitted]
+12-23 08:42:47.634  2795  2839 I RemoteTlsR1: SPKI tls-profile [public key omitted]
+12-23 08:42:47.634  2795  2839 I RemoteTlsR1: PROVISIONED
+12-23 08:42:51.204  2795  2873 I RemoteTlsR1: STAGE B-context-original server_pin=VERIFIED
+12-23 08:42:51.204  2795  2873 I RemoteTlsR1: STAGE B-context-original client_alias_selected=true
+12-23 08:42:51.204  2795  2873 I RemoteTlsR1: STAGE B-context-original platform_requested_key_handle=true
+12-23 08:42:51.209  2795  2873 E NativeCrypto: Could not sign message in EcdsaMethodDoSign!
+12-23 08:42:51.211  2795  2873 I RemoteTlsR1: RESULT B-context-original FAIL phase=authenticate SSLHandshakeException: Read error: ssl=[address]: I/O error during system call, No such file or directory <- SSLException: Read error: ssl=[address]: I/O error during system call, No such file or directory
+12-23 08:42:51.244  2795  2873 I RemoteTlsR1: STAGE B-direct-original server_pin=VERIFIED
+12-23 08:42:51.244  2795  2873 I RemoteTlsR1: STAGE B-direct-original client_alias_selected=true
+12-23 08:42:51.244  2795  2873 I RemoteTlsR1: STAGE B-direct-original platform_requested_key_handle=true
+12-23 08:42:51.249  2795  2873 E NativeCrypto: Could not sign message in EcdsaMethodDoSign!
+12-23 08:42:51.252  2795  2873 I RemoteTlsR1: RESULT B-direct-original FAIL phase=authenticate SSLHandshakeException: Read error: ssl=[address]: I/O error during system call, No such file or directory <- SSLException: Read error: ssl=[address]: I/O error during system call, No such file or directory
+12-23 08:42:51.271  2795  2873 I RemoteTlsR1: STAGE A-context-memory server_pin=VERIFIED
+12-23 08:42:51.271  2795  2873 I RemoteTlsR1: STAGE A-context-memory client_alias_selected=true
+12-23 08:42:51.271  2795  2873 I RemoteTlsR1: STAGE A-context-memory platform_requested_key_handle=true
+12-23 08:42:51.329  2795  2873 I RemoteTlsR1: RESULT A-context-memory PASS provider=AndroidOpenSSL suite=TLS_AES_256_GCM_SHA384
+12-23 08:42:51.347  2795  2873 I RemoteTlsR1: STAGE A-direct-memory server_pin=VERIFIED
+12-23 08:42:51.348  2795  2873 I RemoteTlsR1: STAGE A-direct-memory client_alias_selected=true
+12-23 08:42:51.348  2795  2873 I RemoteTlsR1: STAGE A-direct-memory platform_requested_key_handle=true
+12-23 08:42:51.394  2795  2873 I RemoteTlsR1: RESULT A-direct-memory PASS provider=AndroidOpenSSL suite=TLS_AES_256_GCM_SHA384
+12-23 08:42:51.421  2795  2873 I RemoteTlsR1: STAGE D-context-keystore-tls1 server_pin=VERIFIED
+12-23 08:42:51.422  2795  2873 I RemoteTlsR1: STAGE D-context-keystore-tls1 client_alias_selected=true
+12-23 08:42:51.422  2795  2873 I RemoteTlsR1: STAGE D-context-keystore-tls1 platform_requested_key_handle=true
+12-23 08:42:51.482  2795  2873 I RemoteTlsR1: RESULT D-context-keystore-tls1 PASS provider=AndroidOpenSSL suite=TLS_AES_256_GCM_SHA384
+12-23 08:42:51.502  2795  2873 I RemoteTlsR1: STAGE D-context-keystore-tls2 server_pin=VERIFIED
+12-23 08:42:51.503  2795  2873 I RemoteTlsR1: STAGE D-context-keystore-tls2 client_alias_selected=true
+12-23 08:42:51.503  2795  2873 I RemoteTlsR1: STAGE D-context-keystore-tls2 platform_requested_key_handle=true
+12-23 08:42:51.551  2795  2873 I RemoteTlsR1: RESULT D-context-keystore-tls2 PASS provider=AndroidOpenSSL suite=TLS_AES_256_GCM_SHA384
+12-23 08:42:51.568  2795  2873 I RemoteTlsR1: STAGE D-context-wrong-client server_pin=VERIFIED
+12-23 08:42:51.570  2795  2873 I RemoteTlsR1: STAGE D-context-wrong-client client_alias_selected=true
+12-23 08:42:51.570  2795  2873 I RemoteTlsR1: STAGE D-context-wrong-client platform_requested_key_handle=true
+12-23 08:42:51.593  2795  2873 I RemoteTlsR1: RESULT D-context-wrong-client FAIL phase=marker SSLProtocolException: Read error: ssl=[address]: Failure in SSL library, usually a protocol error error:10000418:SSL routines:OPENSSL_internal:TLSV1_ALERT_UNKNOWN_CA (external/boringssl/src/ssl/tls_record.cc:592 [address]:[address])
+12-23 08:42:51.606  2795  2873 I RemoteTlsR1: STAGE D-context-wrong-server-pin server_pin=DENIED
+12-23 08:42:51.614  2795  2873 I RemoteTlsR1: RESULT D-context-wrong-server-pin FAIL phase=authenticate SSLHandshakeException: Pinned server identity mismatch <- CertificateException: Pinned server identity mismatch
+12-23 08:42:51.614  2795  2873 I RemoteTlsR1: MATRIX_DONE count=8
