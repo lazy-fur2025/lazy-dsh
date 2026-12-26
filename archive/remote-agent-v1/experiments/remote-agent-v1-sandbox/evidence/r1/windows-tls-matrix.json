@@ -1,0 +1,421 @@
+{
+  "Environment": ".NET Schannel; 127.0.0.1 only",
+  "Transport": "adb-reverse-loopback",
+  "Results": [
+    {
+      "Id": "B-context-original",
+      "Key": "keystore",
+      "Context": "offline",
+      "Stage": "authenticate",
+      "CertificateObserved": false,
+      "ValidationReached": false,
+      "ChainVerified": false,
+      "PinMatched": false,
+      "Suite": null,
+      "Protocol": null,
+      "ResumptionAllowed": false,
+      "Marker": false,
+      "PriorDisconnected": false,
+      "OldGrantRejected": false,
+      "Client": {
+        "Hello": {
+          "Count": 1,
+          "Psk": false,
+          "Early": false
+        },
+        "CleanHello": true,
+        "RecordTypes": [
+          "handshake"
+        ],
+        "VisibleAlerts": [],
+        "EncryptedRecords": false,
+        "Truncated": false
+      },
+      "Server": {
+        "Hello": {
+          "Count": 1,
+          "Psk": false,
+          "Early": false
+        },
+        "CleanHello": true,
+        "RecordTypes": [
+          "handshake",
+          "change_cipher_spec",
+          "application_data_outer"
+        ],
+        "VisibleAlerts": [],
+        "EncryptedRecords": true,
+        "Truncated": false
+      },
+      "Exceptions": [
+        "IOException: Received an unexpected EOF or 0 bytes from the transport stream."
+      ],
+      "Status": "FAIL"
+    },
+    {
+      "Id": "B-direct-original",
+      "Key": "keystore",
+      "Context": "direct",
+      "Stage": "authenticate",
+      "CertificateObserved": false,
+      "ValidationReached": false,
+      "ChainVerified": false,
+      "PinMatched": false,
+      "Suite": null,
+      "Protocol": null,
+      "ResumptionAllowed": false,
+      "Marker": false,
+      "PriorDisconnected": false,
+      "OldGrantRejected": false,
+      "Client": {
+        "Hello": {
+          "Count": 1,
+          "Psk": false,
+          "Early": false
+        },
+        "CleanHello": true,
+        "RecordTypes": [
+          "handshake"
+        ],
+        "VisibleAlerts": [],
+        "EncryptedRecords": false,
+        "Truncated": false
+      },
+      "Server": {
+        "Hello": {
+          "Count": 1,
+          "Psk": false,
+          "Early": false
+        },
+        "CleanHello": true,
+        "RecordTypes": [
+          "handshake",
+          "change_cipher_spec",
+          "application_data_outer"
+        ],
+        "VisibleAlerts": [],
+        "EncryptedRecords": true,
+        "Truncated": false
+      },
+      "Exceptions": [
+        "IOException: Received an unexpected EOF or 0 bytes from the transport stream."
+      ],
+      "Status": "FAIL"
+    },
+    {
+      "Id": "A-context-memory",
+      "Key": "memory",
+      "Context": "offline",
+      "Stage": "complete",
+      "CertificateObserved": true,
+      "ValidationReached": true,
+      "ChainVerified": true,
+      "PinMatched": true,
+      "Suite": "TLS_AES_256_GCM_SHA384",
+      "Protocol": "TLS 1.3",
+      "ResumptionAllowed": false,
+      "Marker": true,
+      "PriorDisconnected": false,
+      "OldGrantRejected": false,
+      "Client": {
+        "Hello": {
+          "Count": 1,
+          "Psk": false,
+          "Early": false
+        },
+        "CleanHello": true,
+        "RecordTypes": [
+          "handshake",
+          "change_cipher_spec",
+          "application_data_outer",
+          "application_data_outer"
+        ],
+        "VisibleAlerts": [],
+        "EncryptedRecords": true,
+        "Truncated": false
+      },
+      "Server": {
+        "Hello": {
+          "Count": 1,
+          "Psk": false,
+          "Early": false
+        },
+        "CleanHello": true,
+        "RecordTypes": [
+          "handshake",
+          "change_cipher_spec",
+          "application_data_outer",
+          "application_data_outer"
+        ],
+        "VisibleAlerts": [],
+        "EncryptedRecords": true,
+        "Truncated": false
+      },
+      "Exceptions": [],
+      "Status": "PASS"
+    },
+    {
+      "Id": "A-direct-memory",
+      "Key": "memory",
+      "Context": "direct",
+      "Stage": "complete",
+      "CertificateObserved": true,
+      "ValidationReached": true,
+      "ChainVerified": true,
+      "PinMatched": true,
+      "Suite": "TLS_AES_256_GCM_SHA384",
+      "Protocol": "TLS 1.3",
+      "ResumptionAllowed": false,
+      "Marker": true,
+      "PriorDisconnected": false,
+      "OldGrantRejected": false,
+      "Client": {
+        "Hello": {
+          "Count": 1,
+          "Psk": false,
+          "Early": false
+        },
+        "CleanHello": true,
+        "RecordTypes": [
+          "handshake",
+          "change_cipher_spec",
+          "application_data_outer",
+          "application_data_outer"
+        ],
+        "VisibleAlerts": [],
+        "EncryptedRecords": true,
+        "Truncated": false
+      },
+      "Server": {
+        "Hello": {
+          "Count": 1,
+          "Psk": false,
+          "Early": false
+        },
+        "CleanHello": true,
+        "RecordTypes": [
+          "handshake",
+          "change_cipher_spec",
+          "application_data_outer",
+          "application_data_outer"
+        ],
+        "VisibleAlerts": [],
+        "EncryptedRecords": true,
+        "Truncated": false
+      },
+      "Exceptions": [],
+      "Status": "PASS"
+    },
+    {
+      "Id": "D-context-keystore-tls1",
+      "Key": "tls-profile",
+      "Context": "offline",
+      "Stage": "complete",
+      "CertificateObserved": true,
+      "ValidationReached": true,
+      "ChainVerified": true,
+      "PinMatched": true,
+      "Suite": "TLS_AES_256_GCM_SHA384",
+      "Protocol": "TLS 1.3",
+      "ResumptionAllowed": false,
+      "Marker": true,
+      "PriorDisconnected": false,
+      "OldGrantRejected": false,
+      "Client": {
+        "Hello": {
+          "Count": 1,
+          "Psk": false,
+          "Early": false
+        },
+        "CleanHello": true,
+        "RecordTypes": [
+          "handshake",
+          "change_cipher_spec",
+          "application_data_outer",
+          "application_data_outer"
+        ],
+        "VisibleAlerts": [],
+        "EncryptedRecords": true,
+        "Truncated": false
+      },
+      "Server": {
+        "Hello": {
+          "Count": 1,
+          "Psk": false,
+          "Early": false
+        },
+        "CleanHello": true,
+        "RecordTypes": [
+          "handshake",
+          "change_cipher_spec",
+          "application_data_outer",
+          "application_data_outer"
+        ],
+        "VisibleAlerts": [],
+        "EncryptedRecords": true,
+        "Truncated": false
+      },
+      "Exceptions": [],
+      "Status": "PASS"
+    },
+    {
+      "Id": "D-context-keystore-tls2",
+      "Key": "tls-profile",
+      "Context": "offline",
+      "Stage": "complete",
+      "CertificateObserved": true,
+      "ValidationReached": true,
+      "ChainVerified": true,
+      "PinMatched": true,
+      "Suite": "TLS_AES_256_GCM_SHA384",
+      "Protocol": "TLS 1.3",
+      "ResumptionAllowed": false,
+      "Marker": true,
+      "PriorDisconnected": true,
+      "OldGrantRejected": true,
+      "Client": {
+        "Hello": {
+          "Count": 1,
+          "Psk": false,
+          "Early": false
+        },
+        "CleanHello": true,
+        "RecordTypes": [
+          "handshake",
+          "change_cipher_spec",
+          "application_data_outer",
+          "application_data_outer"
+        ],
+        "VisibleAlerts": [],
+        "EncryptedRecords": true,
+        "Truncated": false
+      },
+      "Server": {
+        "Hello": {
+          "Count": 1,
+          "Psk": false,
+          "Early": false
+        },
+        "CleanHello": true,
+        "RecordTypes": [
+          "handshake",
+          "change_cipher_spec",
+          "application_data_outer",
+          "application_data_outer"
+        ],
+        "VisibleAlerts": [],
+        "EncryptedRecords": true,
+        "Truncated": false
+      },
+      "Exceptions": [],
+      "Status": "PASS"
+    },
+    {
+      "Id": "D-context-wrong-client",
+      "Key": "tls-profile",
+      "Context": "offline",
+      "Stage": "authenticate",
+      "CertificateObserved": true,
+      "ValidationReached": true,
+      "ChainVerified": true,
+      "PinMatched": false,
+      "Suite": null,
+      "Protocol": null,
+      "ResumptionAllowed": false,
+      "Marker": false,
+      "PriorDisconnected": false,
+      "OldGrantRejected": false,
+      "Client": {
+        "Hello": {
+          "Count": 1,
+          "Psk": false,
+          "Early": false
+        },
+        "CleanHello": true,
+        "RecordTypes": [
+          "handshake",
+          "change_cipher_spec",
+          "application_data_outer"
+        ],
+        "VisibleAlerts": [],
+        "EncryptedRecords": true,
+        "Truncated": false
+      },
+      "Server": {
+        "Hello": {
+          "Count": 1,
+          "Psk": false,
+          "Early": false
+        },
+        "CleanHello": true,
+        "RecordTypes": [
+          "handshake",
+          "change_cipher_spec",
+          "application_data_outer",
+          "application_data_outer",
+          "unrecognized_trailing_bytes"
+        ],
+        "VisibleAlerts": [],
+        "EncryptedRecords": true,
+        "Truncated": true
+      },
+      "Exceptions": [
+        "AuthenticationException: The remote certificate was rejected by the provided RemoteCertificateValidationCallback."
+      ],
+      "Status": "EXPECTED_REJECTION"
+    },
+    {
+      "Id": "D-context-wrong-server-pin",
+      "Key": "tls-profile",
+      "Context": "offline",
+      "Stage": "authenticate",
+      "CertificateObserved": false,
+      "ValidationReached": false,
+      "ChainVerified": false,
+      "PinMatched": false,
+      "Suite": null,
+      "Protocol": null,
+      "ResumptionAllowed": false,
+      "Marker": false,
+      "PriorDisconnected": false,
+      "OldGrantRejected": false,
+      "Client": {
+        "Hello": {
+          "Count": 1,
+          "Psk": false,
+          "Early": false
+        },
+        "CleanHello": true,
+        "RecordTypes": [
+          "handshake",
+          "change_cipher_spec",
+          "application_data_outer"
+        ],
+        "VisibleAlerts": [],
+        "EncryptedRecords": true,
+        "Truncated": false
+      },
+      "Server": {
+        "Hello": {
+          "Count": 1,
+          "Psk": false,
+          "Early": false
+        },
+        "CleanHello": true,
+        "RecordTypes": [
+          "handshake",
+          "change_cipher_spec",
+          "application_data_outer"
+        ],
+        "VisibleAlerts": [],
+        "EncryptedRecords": true,
+        "Truncated": false
+      },
+      "Exceptions": [
+        "AuthenticationException: Authentication failed, see inner exception.",
+        "Win32Exception: \u5904\u7406\u8BC1\u4E66\u65F6\uFF0C\u51FA\u73B0\u4E86\u4E00\u4E2A\u672A\u77E5\u9519\u8BEF\u3002"
+      ],
+      "Status": "CHECK_ANDROID_REJECTION"
+    }
+  ]
+}

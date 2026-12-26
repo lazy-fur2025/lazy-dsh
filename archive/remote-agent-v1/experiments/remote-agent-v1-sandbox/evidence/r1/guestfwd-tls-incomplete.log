@@ -1,0 +1,11 @@
+QEMU restrict=on, ipv6=off, guestfwd to Windows 127.0.0.1; guest Wi-Fi down; no routable default route; before=0; owned=0; remaining=0.
+12-23 08:32:43.229  2283  2371 I RemoteTlsR1: RESULT B-context-original FAIL phase=authenticate SocketTimeoutException: Read timed out
+12-23 08:32:48.238  2283  2371 I RemoteTlsR1: RESULT B-direct-original FAIL phase=authenticate SocketTimeoutException: Read timed out
+12-23 08:32:53.252  2283  2371 I RemoteTlsR1: RESULT A-context-memory FAIL phase=authenticate SocketTimeoutException: Read timed out
+12-23 08:32:58.266  2283  2371 I RemoteTlsR1: RESULT A-direct-memory FAIL phase=authenticate SocketTimeoutException: Read timed out
+12-23 08:33:03.275  2283  2371 I RemoteTlsR1: RESULT D-context-keystore-tls1 FAIL phase=authenticate SocketTimeoutException: Read timed out
+12-23 08:33:08.282  2283  2371 I RemoteTlsR1: RESULT D-context-keystore-tls2 FAIL phase=authenticate SocketTimeoutException: Read timed out
+12-23 08:33:13.290  2283  2371 I RemoteTlsR1: RESULT D-context-wrong-client FAIL phase=authenticate SocketTimeoutException: Read timed out
+12-23 08:33:18.298  2283  2371 I RemoteTlsR1: RESULT D-context-wrong-server-pin FAIL phase=authenticate SocketTimeoutException: Read timed out
+12-23 08:33:18.298  2283  2371 I RemoteTlsR1: MATRIX_DONE count=8
+Windows did not complete a matrix during the isolated guestfwd TLS attempt; the runner timed out and closed its listener.

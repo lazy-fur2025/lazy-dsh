@@ -1,0 +1,3754 @@
+{
+  "Id": "P4-OS03",
+  "Environment": "Microsoft Windows 10.0.26300; .NET 10.0.15; UDP on 127.0.0.1",
+  "Input": "Four-byte synthetic datagrams. Controlled order, barrier overlap, and uncoordinated stress.",
+  "Expected": "Zero calls for R-first and for all post-R attempts; actual received datagrams match pre-R sends.",
+  "Actual": "220 trials, 0 failures, 0 post-R calls.",
+  "Status": "PASS",
+  "Exclusions": "RTX priming send excluded from trial counts and checked independently. No TailRTC or system-wide trace.",
+  "Totals": [
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Normal",
+      "Repetitions": 20,
+      "CBeforeR": 20,
+      "RBeforeAttemptWithNoC": 0,
+      "NormalCalls": 20,
+      "RtxCalls": 0,
+      "OsCalls": 20,
+      "NormalReceived": 20,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Failures": 0
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Normal",
+      "Repetitions": 20,
+      "CBeforeR": 0,
+      "RBeforeAttemptWithNoC": 20,
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "OsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Failures": 0
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Rtx",
+      "Repetitions": 20,
+      "CBeforeR": 20,
+      "RBeforeAttemptWithNoC": 0,
+      "NormalCalls": 0,
+      "RtxCalls": 20,
+      "OsCalls": 20,
+      "NormalReceived": 0,
+      "RtxReceived": 20,
+      "PostRCalls": 0,
+      "Failures": 0
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Rtx",
+      "Repetitions": 20,
+      "CBeforeR": 0,
+      "RBeforeAttemptWithNoC": 20,
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "OsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Failures": 0
+    },
+    {
+      "Scenario": "controlled-normal-overlap",
+      "PacketKind": "Normal",
+      "Repetitions": 20,
+      "CBeforeR": 18,
+      "RBeforeAttemptWithNoC": 2,
+      "NormalCalls": 18,
+      "RtxCalls": 0,
+      "OsCalls": 18,
+      "NormalReceived": 18,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Failures": 0
+    },
+    {
+      "Scenario": "controlled-rtx-overlap",
+      "PacketKind": "Rtx",
+      "Repetitions": 20,
+      "CBeforeR": 19,
+      "RBeforeAttemptWithNoC": 1,
+      "NormalCalls": 0,
+      "RtxCalls": 19,
+      "OsCalls": 19,
+      "NormalReceived": 0,
+      "RtxReceived": 19,
+      "PostRCalls": 0,
+      "Failures": 0
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Repetitions": 50,
+      "CBeforeR": 16,
+      "RBeforeAttemptWithNoC": 34,
+      "NormalCalls": 16,
+      "RtxCalls": 0,
+      "OsCalls": 16,
+      "NormalReceived": 16,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Failures": 0
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Repetitions": 50,
+      "CBeforeR": 16,
+      "RBeforeAttemptWithNoC": 34,
+      "NormalCalls": 0,
+      "RtxCalls": 16,
+      "OsCalls": 16,
+      "NormalReceived": 0,
+      "RtxReceived": 16,
+      "PostRCalls": 0,
+      "Failures": 0
+    }
+  ],
+  "Trials": [
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Normal",
+      "Iteration": 1,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Normal",
+      "Iteration": 2,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Normal",
+      "Iteration": 3,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Normal",
+      "Iteration": 4,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Normal",
+      "Iteration": 5,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Normal",
+      "Iteration": 6,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Normal",
+      "Iteration": 7,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Normal",
+      "Iteration": 8,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Normal",
+      "Iteration": 9,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Normal",
+      "Iteration": 10,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Normal",
+      "Iteration": 11,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Normal",
+      "Iteration": 12,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Normal",
+      "Iteration": 13,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Normal",
+      "Iteration": 14,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Normal",
+      "Iteration": 15,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Normal",
+      "Iteration": 16,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Normal",
+      "Iteration": 17,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Normal",
+      "Iteration": 18,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Normal",
+      "Iteration": 19,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Normal",
+      "Iteration": 20,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Normal",
+      "Iteration": 1,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Normal",
+      "Iteration": 2,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Normal",
+      "Iteration": 3,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Normal",
+      "Iteration": 4,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Normal",
+      "Iteration": 5,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Normal",
+      "Iteration": 6,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Normal",
+      "Iteration": 7,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Normal",
+      "Iteration": 8,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Normal",
+      "Iteration": 9,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Normal",
+      "Iteration": 10,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Normal",
+      "Iteration": 11,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Normal",
+      "Iteration": 12,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Normal",
+      "Iteration": 13,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Normal",
+      "Iteration": 14,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Normal",
+      "Iteration": 15,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Normal",
+      "Iteration": 16,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Normal",
+      "Iteration": 17,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Normal",
+      "Iteration": 18,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Normal",
+      "Iteration": 19,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Normal",
+      "Iteration": 20,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Rtx",
+      "Iteration": 1,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Rtx",
+      "Iteration": 2,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Rtx",
+      "Iteration": 3,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Rtx",
+      "Iteration": 4,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Rtx",
+      "Iteration": 5,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Rtx",
+      "Iteration": 6,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Rtx",
+      "Iteration": 7,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Rtx",
+      "Iteration": 8,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Rtx",
+      "Iteration": 9,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Rtx",
+      "Iteration": 10,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Rtx",
+      "Iteration": 11,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Rtx",
+      "Iteration": 12,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Rtx",
+      "Iteration": 13,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Rtx",
+      "Iteration": 14,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Rtx",
+      "Iteration": 15,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Rtx",
+      "Iteration": 16,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Rtx",
+      "Iteration": 17,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Rtx",
+      "Iteration": 18,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Rtx",
+      "Iteration": 19,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "C-before-R",
+      "PacketKind": "Rtx",
+      "Iteration": 20,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Rtx",
+      "Iteration": 1,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Rtx",
+      "Iteration": 2,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Rtx",
+      "Iteration": 3,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Rtx",
+      "Iteration": 4,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Rtx",
+      "Iteration": 5,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Rtx",
+      "Iteration": 6,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Rtx",
+      "Iteration": 7,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Rtx",
+      "Iteration": 8,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Rtx",
+      "Iteration": 9,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Rtx",
+      "Iteration": 10,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Rtx",
+      "Iteration": 11,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Rtx",
+      "Iteration": 12,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Rtx",
+      "Iteration": 13,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Rtx",
+      "Iteration": 14,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Rtx",
+      "Iteration": 15,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Rtx",
+      "Iteration": 16,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Rtx",
+      "Iteration": 17,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Rtx",
+      "Iteration": 18,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Rtx",
+      "Iteration": 19,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "R-before-C-attempt",
+      "PacketKind": "Rtx",
+      "Iteration": 20,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-normal-overlap",
+      "PacketKind": "Normal",
+      "Iteration": 1,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-normal-overlap",
+      "PacketKind": "Normal",
+      "Iteration": 2,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-normal-overlap",
+      "PacketKind": "Normal",
+      "Iteration": 3,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-normal-overlap",
+      "PacketKind": "Normal",
+      "Iteration": 4,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-normal-overlap",
+      "PacketKind": "Normal",
+      "Iteration": 5,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-normal-overlap",
+      "PacketKind": "Normal",
+      "Iteration": 6,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-normal-overlap",
+      "PacketKind": "Normal",
+      "Iteration": 7,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-normal-overlap",
+      "PacketKind": "Normal",
+      "Iteration": 8,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-normal-overlap",
+      "PacketKind": "Normal",
+      "Iteration": 9,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-normal-overlap",
+      "PacketKind": "Normal",
+      "Iteration": 10,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-normal-overlap",
+      "PacketKind": "Normal",
+      "Iteration": 11,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-normal-overlap",
+      "PacketKind": "Normal",
+      "Iteration": 12,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-normal-overlap",
+      "PacketKind": "Normal",
+      "Iteration": 13,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-normal-overlap",
+      "PacketKind": "Normal",
+      "Iteration": 14,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-normal-overlap",
+      "PacketKind": "Normal",
+      "Iteration": 15,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-normal-overlap",
+      "PacketKind": "Normal",
+      "Iteration": 16,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-normal-overlap",
+      "PacketKind": "Normal",
+      "Iteration": 17,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-normal-overlap",
+      "PacketKind": "Normal",
+      "Iteration": 18,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-normal-overlap",
+      "PacketKind": "Normal",
+      "Iteration": 19,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-normal-overlap",
+      "PacketKind": "Normal",
+      "Iteration": 20,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-rtx-overlap",
+      "PacketKind": "Rtx",
+      "Iteration": 1,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-rtx-overlap",
+      "PacketKind": "Rtx",
+      "Iteration": 2,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-rtx-overlap",
+      "PacketKind": "Rtx",
+      "Iteration": 3,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-rtx-overlap",
+      "PacketKind": "Rtx",
+      "Iteration": 4,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-rtx-overlap",
+      "PacketKind": "Rtx",
+      "Iteration": 5,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-rtx-overlap",
+      "PacketKind": "Rtx",
+      "Iteration": 6,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-rtx-overlap",
+      "PacketKind": "Rtx",
+      "Iteration": 7,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-rtx-overlap",
+      "PacketKind": "Rtx",
+      "Iteration": 8,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-rtx-overlap",
+      "PacketKind": "Rtx",
+      "Iteration": 9,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-rtx-overlap",
+      "PacketKind": "Rtx",
+      "Iteration": 10,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-rtx-overlap",
+      "PacketKind": "Rtx",
+      "Iteration": 11,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-rtx-overlap",
+      "PacketKind": "Rtx",
+      "Iteration": 12,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-rtx-overlap",
+      "PacketKind": "Rtx",
+      "Iteration": 13,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-rtx-overlap",
+      "PacketKind": "Rtx",
+      "Iteration": 14,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-rtx-overlap",
+      "PacketKind": "Rtx",
+      "Iteration": 15,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-rtx-overlap",
+      "PacketKind": "Rtx",
+      "Iteration": 16,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-rtx-overlap",
+      "PacketKind": "Rtx",
+      "Iteration": 17,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-rtx-overlap",
+      "PacketKind": "Rtx",
+      "Iteration": 18,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-rtx-overlap",
+      "PacketKind": "Rtx",
+      "Iteration": 19,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "controlled-rtx-overlap",
+      "PacketKind": "Rtx",
+      "Iteration": 20,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 1,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 2,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 3,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 4,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 5,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 6,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 7,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 8,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 9,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 10,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 11,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 12,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 13,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 14,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 15,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 16,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 17,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 18,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 19,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 20,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 21,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 22,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 23,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 24,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 25,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 26,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 27,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 28,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 29,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 30,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 31,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 32,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 33,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 34,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 35,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 36,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 37,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 38,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 39,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 40,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 41,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 42,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 43,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 44,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 45,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 46,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 47,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 48,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 1,
+      "RtxCalls": 0,
+      "TotalOsCalls": 1,
+      "NormalReceived": 1,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 49,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Normal",
+      "Iteration": 50,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 1,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 2,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 3,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 4,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 5,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 6,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 7,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 8,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 9,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 10,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 11,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 12,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 13,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 14,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 15,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 16,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 17,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 18,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 19,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 20,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 21,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 22,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 23,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 24,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 25,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 26,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 27,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 28,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 29,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 30,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 31,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 32,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 33,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 34,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 35,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 36,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 37,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 38,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 39,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 40,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 41,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 42,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 43,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 44,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 45,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 46,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 47,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 48,
+      "Order": [
+        "C",
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 1,
+      "TotalOsCalls": 1,
+      "NormalReceived": 0,
+      "RtxReceived": 1,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 49,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    },
+    {
+      "Scenario": "uncoordinated-stress",
+      "PacketKind": "Rtx",
+      "Iteration": 50,
+      "Order": [
+        "R:User"
+      ],
+      "NormalCalls": 0,
+      "RtxCalls": 0,
+      "TotalOsCalls": 0,
+      "NormalReceived": 0,
+      "RtxReceived": 0,
+      "PostRCalls": 0,
+      "Status": "PASS",
+      "Error": null
+    }
+  ]
+}

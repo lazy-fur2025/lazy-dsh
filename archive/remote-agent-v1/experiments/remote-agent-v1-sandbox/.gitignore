@@ -1,0 +1,7 @@
+/.local/
+/windows/bin/
+/windows/obj/
+*.apk
+*.pfx
+*.jks
+*.p12

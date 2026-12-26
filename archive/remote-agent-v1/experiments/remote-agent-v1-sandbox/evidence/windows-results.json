@@ -1,0 +1,194 @@
+{
+  "Environment": "Microsoft Windows 10.0.26300; X64; .NET 10.0.15",
+  "Results": [
+    {
+      "Id": "P4-RC01",
+      "Category": "A",
+      "Environment": "Microsoft Windows 10.0.26300; X64; .NET 10.0.15; simulated state or recording sink",
+      "Input": "Take one synthetic packet, then revoke.",
+      "Expected": "R before C: both sinks receive zero new calls.",
+      "Actual": "R:User; C=0; post-R work denied.",
+      "Status": "PASS"
+    },
+    {
+      "Id": "P4-RC02",
+      "Category": "A",
+      "Environment": "Microsoft Windows 10.0.26300; X64; .NET 10.0.15; simulated state or recording sink",
+      "Input": "Submit one synthetic packet, then revoke.",
+      "Expected": "Exactly one C precedes R. No subsequent submission.",
+      "Actual": "C:normal=1 before R; post-R C=0.",
+      "Status": "PASS"
+    },
+    {
+      "Id": "P4-RC03",
+      "Category": "A",
+      "Environment": "Microsoft Windows 10.0.26300; X64; .NET 10.0.15; simulated state or recording sink",
+      "Input": "Race an already-taken packet and R across two threads, 64 trials.",
+      "Expected": "Exactly one R; C either precedes R or is absent; no post-R sink calls.",
+      "Actual": "64 trials; R before C or C absent=5; C before R=59; post-R C=0.",
+      "Status": "PASS"
+    },
+    {
+      "Id": "P4-RC04",
+      "Category": "A",
+      "Environment": "Microsoft Windows 10.0.26300; X64; .NET 10.0.15; simulated state or recording sink",
+      "Input": "Hold normal work before encoding, after encoding and in queue.",
+      "Expected": "R cancels held work and empties normal queue.",
+      "Actual": "At encoding admission, after encoding and after enqueue: no C, pending=0.",
+      "Status": "PASS"
+    },
+    {
+      "Id": "P4-RC05",
+      "Category": "A",
+      "Environment": "Microsoft Windows 10.0.26300; X64; .NET 10.0.15; simulated state or recording sink",
+      "Input": "Populate history with one normal packet then hold two RTX jobs.",
+      "Expected": "No RTX C; retry queue and media history are empty.",
+      "Actual": "Before R one normal C. RTX C=0; queued RTX=0 and history=0 after R.",
+      "Status": "PASS"
+    },
+    {
+      "Id": "P4-RC06",
+      "Category": "A",
+      "Environment": "Microsoft Windows 10.0.26300; X64; .NET 10.0.15; simulated state or recording sink",
+      "Input": "Observe disconnect after stop is requested while C owns the fence.",
+      "Expected": "One finite prior C, one R, no later C or recovered work.",
+      "Actual": "One fixture C held at final boundary; disconnect fenced next and dropped pending work.",
+      "Status": "PASS"
+    },
+    {
+      "Id": "P4-RC07",
+      "Category": "A",
+      "Environment": "Microsoft Windows 10.0.26300; X64; .NET 10.0.15; simulated state or recording sink",
+      "Input": "Terminate owned test child after R and before cleanup; launch a fresh child.",
+      "Expected": "Genuine old process exit; children never submit old work.",
+      "Actual": "Observed old child R and zero queue/sink calls before forced exit; new child has fresh epoch and rejects old context.",
+      "Status": "PASS"
+    },
+    {
+      "Id": "P4-RC08",
+      "Category": "A",
+      "Environment": "Microsoft Windows 10.0.26300; X64; .NET 10.0.15; simulated state or recording sink",
+      "Input": "Submit old object to new fence; expire at exact cutoff; inject path invalidation.",
+      "Expected": "No old-generation C and expired or invalidated work is dropped.",
+      "Actual": "Previous object, exact deadline and authenticated path-change fixture each rejected; C=0.",
+      "Status": "PASS"
+    },
+    {
+      "Id": "P4-OS01",
+      "Category": "B",
+      "Environment": "Microsoft Windows 10.0.26300; X64; .NET 10.0.15; Windows-only local 127.0.0.1 test; ephemeral port",
+      "Input": "UDP entirely on 127.0.0.1; queue normal and RTX, queue stale callbacks, then revoke.",
+      "Expected": "Test sender makes zero Socket.Send calls after R; Windows receives only pre-R datagram.",
+      "Actual": "Socket.Send attempts before R=1, after R=0 (normal/RTX); receiver got exactly [5243000D].",
+      "Status": "PASS"
+    },
+    {
+      "Id": "P4-OS02",
+      "Category": "B",
+      "Environment": "Microsoft Windows 10.0.26300; X64; .NET 10.0.15; Windows-only local 127.0.0.1 test; ephemeral port",
+      "Input": "Race Windows nonblocking loopback send vs R in 20 trials.",
+      "Expected": "Per-trial syscall log agrees with R/C order and receiver. No post-R traffic.",
+      "Actual": "20 real loopback races; send before R=20; no send=0; post-R send calls=0.",
+      "Status": "PASS"
+    },
+    {
+      "Id": "P2-H01",
+      "Category": "A",
+      "Environment": "Microsoft Windows 10.0.26300; X64; .NET 10.0.15; simulated state or recording sink",
+      "Input": "In-memory CONNECT, native UI and Windows operator approval fixtures.",
+      "Expected": "Pending → Issued → Active → Revoking → Revoked with no activation before both approvals.",
+      "Actual": "Pending/Issued/Active/Revoking/Revoked; dual approval required; duplicate revoke idempotent.",
+      "Status": "PASS"
+    },
+    {
+      "Id": "P2-H02",
+      "Category": "A",
+      "Environment": "Microsoft Windows 10.0.26300; X64; .NET 10.0.15; simulated state or recording sink",
+      "Input": "Cross-use challenge or authorization on same-certificate parallel connection; duplicate and restart.",
+      "Expected": "References stay bound to precise connection and host epoch; rejects replay.",
+      "Actual": "Same certificate not sufficient, nonce single-use, stale revision/reference refused across disconnect/restart.",
+      "Status": "PASS"
+    },
+    {
+      "Id": "P2-H03",
+      "Category": "A",
+      "Environment": "Microsoft Windows 10.0.26300; X64; .NET 10.0.15; simulated state or recording sink",
+      "Input": "Simulate exact approval, activation, liveliness and absolute expiration boundaries.",
+      "Expected": "No old challenge extends lifetime; expiry at boundary; hard limit holds.",
+      "Actual": "60s approval, 15s activation, 6s liveness and 300s hard expiry; duplicate liveness does not extend.",
+      "Status": "PASS"
+    },
+    {
+      "Id": "P2-H04",
+      "Category": "A",
+      "Environment": "Microsoft Windows 10.0.26300; X64; .NET 10.0.15; simulated state or recording sink",
+      "Input": "Reject every historical permission subset except CONNECT, other origins and extra fields.",
+      "Expected": "VIEW and all capabilities unavailable; no partial privilege or non-native caller admitted.",
+      "Actual": "128 permission subsets, six foreign origins, three mixed/duplicate sets and two invalid fields. Allowed=1 (CONNECT only).",
+      "Status": "PASS"
+    },
+    {
+      "Id": "P2-H05",
+      "Category": "A",
+      "Environment": "Microsoft Windows 10.0.26300; X64; .NET 10.0.15; simulated state or recording sink",
+      "Input": "Disconnect an active fixture, simulate fatal host fault with pending/active requests.",
+      "Expected": "Disconnect/failure is terminal; clean restart requires new session and challenge.",
+      "Actual": "Disconnect terminal; fatal failure ends pending and active; restart has no old state.",
+      "Status": "PASS"
+    },
+    {
+      "Id": "P3-W01",
+      "Category": "B",
+      "Environment": "Microsoft Windows 10.0.26300; X64; .NET 10.0.15; Windows-only local 127.0.0.1 test; ephemeral port",
+      "Input": "Schannel loopback with ephemeral P-256 CA, server and client.",
+      "Expected": "Both certs verified; TLS 1.3 AES-GCM; no PSK/early-data in observed hello sequence.",
+      "Actual": "TLS 1.3 TLS_AES_256_GCM_SHA384; both P-256 fixture certificates checked; one-byte marker round-trip; observed hello count C=1/S=1; PSK=0; early-data=0.",
+      "Status": "PASS"
+    },
+    {
+      "Id": "P3-W02",
+      "Category": "B",
+      "Environment": "Microsoft Windows 10.0.26300; X64; .NET 10.0.15; Windows-only local 127.0.0.1 test; ephemeral port",
+      "Input": "Valid server certificate outside the fixture's pin.",
+      "Expected": "Reject before any application exchange.",
+      "Actual": "Round-trip rejected; server checked=True, client checked=True, client cert present=True, name mismatch=False.",
+      "Status": "PASS"
+    },
+    {
+      "Id": "P3-W03",
+      "Category": "B",
+      "Environment": "Microsoft Windows 10.0.26300; X64; .NET 10.0.15; Windows-only local 127.0.0.1 test; ephemeral port",
+      "Input": "Unregistered client certificate with fixture CA signature.",
+      "Expected": "Server refuses application data even if client's local auth call returns.",
+      "Actual": "Round-trip rejected; server checked=True, client checked=True, client cert present=True, name mismatch=False.",
+      "Status": "PASS"
+    },
+    {
+      "Id": "P3-W04",
+      "Category": "B",
+      "Environment": "Microsoft Windows 10.0.26300; X64; .NET 10.0.15; Windows-only local 127.0.0.1 test; ephemeral port",
+      "Input": "A client without a certificate.",
+      "Expected": "Must reject, including if Schannel merely requests the certificate.",
+      "Actual": "Round-trip rejected; server checked=True, client checked=True, client cert present=False, name mismatch=False.",
+      "Status": "PASS"
+    },
+    {
+      "Id": "P3-W05",
+      "Category": "B",
+      "Environment": "Microsoft Windows 10.0.26300; X64; .NET 10.0.15; Windows-only local 127.0.0.1 test; ephemeral port",
+      "Input": "Matching test cert with wrong Host IP SAN.",
+      "Expected": "Client rejects despite a good certificate pin and CA.",
+      "Actual": "Round-trip rejected; server checked=True, client checked=True, client cert present=True, name mismatch=True.",
+      "Status": "PASS"
+    },
+    {
+      "Id": "P3-W06",
+      "Category": "B",
+      "Environment": "Microsoft Windows 10.0.26300; X64; .NET 10.0.15; Windows-only local 127.0.0.1 test; ephemeral port",
+      "Input": "Repeat using the same test certificate on two fresh live TLS connections.",
+      "Expected": "Each hello signals full handshake without tickets/PSK/0-RTT. Authorization from first rejected on second.",
+      "Actual": "Two independent TLS 1.3 handshakes, same pair; observed hello count C=1/S=1; PSK=0; early-data=0 on both; first grant rejected on second.",
+      "Status": "PASS"
+    }
+  ]
+}

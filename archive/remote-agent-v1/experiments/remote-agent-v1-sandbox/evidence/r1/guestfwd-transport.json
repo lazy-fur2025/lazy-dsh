@@ -1,0 +1,10 @@
+{
+  "Id": "C-restricted-guestfwd",
+  "Status": "PASS",
+  "NoReverse": true,
+  "NoRoutableDefault": true,
+  "GuestBytes": 98304,
+  "WindowsBlocks": 3,
+  "ExpectedBytesEachWay": 98304,
+  "Error": null
+}

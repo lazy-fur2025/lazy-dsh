@@ -1,0 +1,19 @@
+{
+  "Id": "C-reverse-stream",
+  "Expected": "Two lifecycles, three 32 KiB blocks per direction per mapping, no remaining mapping",
+  "Cycles": [
+    {
+      "Iteration": 1,
+      "Mapped": true,
+      "BlocksEachWay": 3,
+      "Removed": true
+    },
+    {
+      "Iteration": 2,
+      "Mapped": true,
+      "BlocksEachWay": 3,
+      "Removed": true
+    }
+  ],
+  "Status": "PASS"
+}

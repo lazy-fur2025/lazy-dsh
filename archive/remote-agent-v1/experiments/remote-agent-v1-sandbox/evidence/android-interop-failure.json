@@ -1,0 +1,24 @@
+{
+  "Id": "P3-A01",
+  "Passed": false,
+  "Attempts": [
+    {
+      "Stage": "TLS handshake",
+      "Error": "IOException",
+      "Detail": "Received an unexpected EOF or 0 bytes from the transport stream.",
+      "ValidationReached": false,
+      "ClientCertificatePresent": false,
+      "PinnedBroker": false,
+      "ClientHello": {
+        "Count": 1,
+        "Psk": false,
+        "Early": false
+      },
+      "ServerHello": {
+        "Count": 1,
+        "Psk": false,
+        "Early": false
+      }
+    }
+  ]
+}

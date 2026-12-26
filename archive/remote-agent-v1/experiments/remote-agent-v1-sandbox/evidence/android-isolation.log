@@ -1,0 +1,12 @@
+--------- beginning of main
+12-22 16:32:10.828  2611  2611 I RemoteSandbox: I06-A broker_fixed_proof=true uid=10148
+12-22 16:32:11.037  2611  2611 I RemoteSandbox: I06-A same_uid=true distinct_pid=true fixed_proof=true
+12-22 16:32:13.961  2611  2611 I RemoteSandbox: TLS_TEST_PUBLIC_DER [public fixture omitted]
+12-22 16:32:18.290  2712  2712 I RemoteSandbox: I06-B alias_absent=true caller_uid=10149
+12-22 16:32:18.304  2712  2712 I RemoteSandbox: I06-B private_service_denied=true
+12-22 16:32:18.542  2712  2712 I RemoteSandbox: I06-C package=dev.dsh.remote.sandbox.engine allowed=true rejected=false expected=allow-static-only
+12-22 16:32:18.544  2712  2712 I RemoteSandbox: B1-03 unregistered_operation_rejected=true
+12-22 16:32:22.618  2767  2767 I RemoteSandbox: I06-B alias_absent=true caller_uid=10150
+12-22 16:32:22.623  2767  2767 I RemoteSandbox: I06-B private_service_denied=true
+12-22 16:32:22.887  2767  2767 I RemoteSandbox: I06-C package=dev.dsh.remote.sandbox.outsider allowed=false rejected=true expected=deny
+12-22 16:32:22.889  2767  2767 I RemoteSandbox: B1-03 unregistered_operation_rejected=true
